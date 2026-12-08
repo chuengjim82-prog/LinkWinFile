@@ -1,0 +1,193 @@
+.header {
+  height: 48px;
+  flex: 0 0 48px;
+  background: var(--app-field);
+  border-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  position: relative;
+  z-index: 100;
+}
+
+.identity,
+.brand,
+.actions,
+.userMenu {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.identity {
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand {
+  gap: 12px;
+  color: var(--app-heading);
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.breadcrumb {
+  margin-inline-start: 44px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+}
+.breadcrumb :global(ol) {
+  flex-wrap: nowrap;
+}
+.breadcrumb :global(li) {
+  min-width: 0;
+}
+.breadcrumb :global(.ant-breadcrumb-link) {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.collapseButton {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  font-size: 17px;
+}
+.pageCrumb {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+}
+.pageCrumb :global(ol) {
+  flex-wrap: nowrap;
+}
+.pageCrumb :global(li) {
+  min-width: 0;
+}
+.pageCrumb :global(.ant-breadcrumb-link) {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.brand:hover {
+  color: var(--app-accent);
+}
+
+.actions {
+  justify-content: flex-end;
+  gap: 12px;
+}
+.actions > button {
+  flex-shrink: 0;
+}
+.actions > .userMenu {
+  flex-shrink: 1;
+}
+.userMenu > :global(.anticon) {
+  flex-shrink: 0;
+}
+
+.userMenu {
+  gap: 8px;
+  max-width: 240px;
+  height: 32px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: var(--app-radius);
+  background: transparent;
+  color: var(--app-text);
+  font: inherit;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.userMenu:hover {
+  background: var(--app-nav-hover);
+}
+.userName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 767px) {
+  .header {
+    height: 56px;
+    flex-basis: 56px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .menuButton,
+  .userMenu {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .brand {
+    gap: 8px;
+    flex-shrink: 0;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .identity {
+    flex: 1;
+    flex-shrink: 1;
+  }
+  .brandBlock {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .breadcrumb {
+    flex: 1;
+    margin-inline-start: 0;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .actions {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 479px) {
+  .identity {
+    gap: 2px;
+  }
+  .userName {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .userMenu {
+    transition: none;
+  }
+}

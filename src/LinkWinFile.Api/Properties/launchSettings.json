@@ -1,0 +1,11 @@
+﻿{
+  "profiles": {
+    "LinkWinFile.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:6604",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

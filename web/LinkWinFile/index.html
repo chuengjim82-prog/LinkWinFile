@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      ;(() => {
+        let mode = 'system'
+        try {
+          const saved = localStorage.getItem('linkwin-file-theme')
+          if (saved === 'light' || saved === 'dark') mode = saved
+        } catch {
+          // 读取失败时按系统外观显示。
+        }
+        const resolved =
+          mode === 'system'
+            ? matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : mode
+        document.documentElement.dataset.theme = resolved
+        document.documentElement.style.colorScheme = resolved
+      })()
+    </script>
+    <style>
+      html { background: #fafbf8; }
+      html[data-theme='dark'] { background: #151f1b; }
+    </style>
+    <link rel="icon" type="image/png" href="/src/assets/lw-mark.png" />
+    <title>文件服务</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 96px;
+}
+@media (max-width: 767px) {
+  .compact {
+    min-width: 44px;
+  }
+}
+@media (max-width: 479px) {
+  .compact {
+    width: 44px;
+    padding-inline: 0;
+    gap: 0;
+  }
+  .label {
+    display: none;
+  }
+}
